@@ -5,7 +5,7 @@
  * resetCount() fires. Without an await, Node finishes each render (and reset)
  * before the next starts — the race never shows.
  */
-const ms = 75
+const ms = 300
 if (import.meta.server) {
 	await new Promise<void>(resolve => setTimeout(resolve, ms))
 }
