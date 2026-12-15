@@ -1,0 +1,21 @@
+{
+  "name": "formkit-ssr-id-leak",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
+    "test": "vitest run",
+    "repro": "node scripts/repro-concurrent-ssr.mjs"
+  },
+  "dependencies": {
+    "@formkit/nuxt": "2.10.0",
+    "nuxt": "4.7.1",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}
