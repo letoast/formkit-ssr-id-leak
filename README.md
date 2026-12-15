@@ -30,7 +30,9 @@ npm run repro
 
 Look for lines marked `LEAK` where `min` is `input_4` (or any value &gt; 0). Those HTML responses would hydrate against a client that starts again at `input_0`.
 
-`@formkit/nuxt` calls `resetCount()` in `app:rendered`, which is too late once two renders overlap.
+The page includes `SsrYield` — a short `await` after FormKit creates its nodes — so concurrent SSR can overlap before `@formkit/nuxt`'s `resetCount()` in `app:rendered`. Real apps get the same window from `useFetch` / other async setup; a fully sync page would finish and reset before the next request runs.
+
+Or open `/api/repro?n=16` on a running server for a one-click check.
 
 ## Workaround
 
@@ -54,3 +56,20 @@ export default defineFormKitConfig(() => {
 ## Suggested fix upstream
 
 Create the counter per Vue app (plugin install / root), or use Vue 3.5 `useId()` for default ids (same class of bug Headless UI fixed: tailwindlabs/headlessui#2913 / #2959).
+
+## Deploy on Render (optional live demo)
+
+Create a **Web Service** (not Static Site) from this repo:
+
+| Setting | Value |
+|---|---|
+| Runtime | Node |
+| Build command | `npm ci && npm run build` |
+| Start command | `npm start` |
+| Node version | `22.22.3` (env `NODE_VERSION`) |
+
+Or use Blueprint: this repo includes `render.yaml`.
+
+After deploy, open `/api/repro` (or `/api/repro?n=16`) — it fires concurrent SSR requests against itself and reports leaks. Retry a few times; the race is timing-dependent.
+
+**Why build failed with `nuxt: not found`:** the build ran without installing deps (empty install command), or the service was set up as a Static Site. Use the commands above.

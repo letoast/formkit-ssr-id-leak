@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: formkit-ssr-id-leak
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.3"
+      - key: HOST
+        value: "0.0.0.0"

@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
-    "build": "nuxt build",
-    "preview": "nuxt preview",
+    "dev": "npx nuxt dev",
+    "build": "npx nuxt build",
+    "preview": "npx nuxt preview",
     "start": "node .output/server/index.mjs",
     "test": "vitest run",
     "repro": "node scripts/repro-concurrent-ssr.mjs"
+  },
+  "engines": {
+    "node": ">=22.22.3"
   },
   "dependencies": {
     "@formkit/nuxt": "2.10.0",
